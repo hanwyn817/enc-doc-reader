@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "enc-doc-reader"
+version = "0.1.0"
+description = "Reusable Excel/Word document reader built on Microsoft Office COM automation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  'pywin32>=306; platform_system == "Windows"',
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/enc_doc_reader"]
